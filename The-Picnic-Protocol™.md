@@ -16,7 +16,7 @@ It's important to note that both **T<sub>P</sub>** and **T<sub>L</sub>** are the
 
 [[resources/overview.png]]
 
-With this information, we're able to convert between any two coordinate space's in the network. The primary device acts as a bridge between the coordinate spaces of every device in the network. All of this conversion happens server-side, so clients only need to send locations in their own local coordinate spaces.
+With this information, we're able to convert between any two coordinate spaces in the network. The primary device acts as a bridge between the coordinate spaces of every device in the network. All of this conversion happens server-side, so clients only need to send locations in their own local coordinate spaces. All coordinates that they receive will also already be translated to their own local coordinate space.
  
 ## Server Side Work
 
