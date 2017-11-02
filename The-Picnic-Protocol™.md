@@ -6,7 +6,7 @@ The Picnic Protocol™ describes a set of rules that enable multi-device AR expe
 
 The protocol's "handshake" begins by designating the first device to join the session as the **primary device**. The primary device has two responsibilities:
 
-1. It must provide other devices a way to know that they are immediately next to it in physical space, which we'll refer to as the "immediate ping". On iOS, this is achieved by [broadcasting iBeacon signals from the primary device](https://developer.apple.com/documentation/corelocation/turning_an_ios_device_into_an_ibeacon).
+1. It must provide other devices a way to know that they are immediately next to it in physical space, which we'll refer to as the "immediate ping". On iOS, this is achieved by [broadcasting iBeacon signals from the primary device](https://developer.apple.com/documentation/corelocation/turning_an_ios_device_into_an_ibeacon). In the case of iBeacons, it must use the session token provided by the server in the initial message as its proximityUUID.
 
 2. It must let the Carrot server know what it's current position is (aka the current offset from it's origin) at the same moment that it pings a neighboring device that's immediately next to it in physical space. We'll refer to this as **T<sub>P</sub>**, or the primary device's transform. With ARKit, this is achieved by grabbing the [camera's transform](https://developer.apple.com/documentation/arkit/arcamera/2866108-transform).
 
@@ -22,20 +22,20 @@ With this information, we're able to convert between any two coordinate spaces i
 
 **Initial Message**
 
-When a client opens a connection to the Carrot WebSocket, the first message it receives is JSON of the following form:
+When a client opens a connection to the Carrot WebSocket, the first message it receives of the following form:
 
 ```
 {
-  "token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "primary_beacon": {
+  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+  "primary_device": {
     "proximityUUID": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
     "major": "100",
     "minor": "100"
   }
 }
 ```
-- **token**: the UUID string identifying the client's session
-- **primary_beacon**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion). (This key won't be present if the client is the "primary device")
+- **session_token**: the UUID string identifying the client's session
+- **primary_device**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion). (This key won't be present if the client in question is the "primary device")
 
 **Transform Message**
 
@@ -43,7 +43,7 @@ When a secondary device receives the "immediate ping" from the primary device, i
 
 ```
 {
-  "primary_beacon": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+  "primary_device": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
   "transform": {
     "x": "0.5",
     "y": "1",
@@ -51,8 +51,32 @@ When a secondary device receives the "immediate ping" from the primary device, i
   }
 }
 ```
-- **beacon_uuid**: the UUID of *the beacon they just ranged with*
+- **primary_device**: the UUID of *the beacon they just ranged with*
 - **transform**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
+
+**General Message Structure**
+
+Once a client is authenticated, all subsequent messages are required to be of the following structure:
+
+```
+{
+  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+  "endpoint": "print_foo_param",
+  "payload": {
+    "offset": {
+      "x": 3,
+      "y": 1,
+      "z": 4
+    },
+    "params": {
+      "foo": "bar"
+    }
+  }
+}
+```
+- **session_token**: the UUID string identifying the client's session
+- **endpoint**: the desired endpoint (the server uses this to direct messages to the proper controller)
+- **payload**: the message-specific information, where `offset` is an optional point in 3D space and `params` is a dictionary with whatever keys/values you see fit (see [`Message<T>`](https://github.com/carrot-ar/carrot-ios/blob/master/Carrot/Networking/Messages/Message.swift#L13) for details).
 
 **Transform Request Message**
 
