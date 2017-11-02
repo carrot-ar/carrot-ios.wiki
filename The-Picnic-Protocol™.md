@@ -20,7 +20,7 @@ We now have a way to convert from a point in a secondary device's origin to a po
 
 **O<sub>P</sub>** = **O<sub>L</sub>** + **T<sub>L</sub>** + **T<sub>P</sub>**
 
-With this information, we're able to convert between any two coordinate spaces in the network. The primary device acts as a bridge between the coordinate spaces of every device in the network. All of this conversion happens server-side, so clients only need to send locations in their own local coordinate spaces. All coordinates that they receive will also already be translated to their own local coordinate space.
+With this information, we're able to convert between any two coordinate spaces in the network. The primary device acts as a bridge between the coordinate spaces of every device in the network. **All of this conversion happens server-side, so clients only need to send locations in their own local coordinate spaces.** All coordinates that they receive will also already be translated to their own local coordinate space.
  
 ## Message Details
 
