@@ -52,7 +52,7 @@ When a secondary device receives the "immediate ping" from the primary device, i
 }
 ```
 - **beacon_uuid**: the UUID of *the beacon they just ranged with*
-- **transform**: the client's transform at the moment they received the immediate ping, aka **T<sub>L</sub>**
+- **transform**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
 
 **Transform Request Message**
 
