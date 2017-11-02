@@ -34,8 +34,8 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
   }
 }
 ```
-**token**: the UUID string identifying the client's session.
-**primary_beacon**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion). This key won't be present if the client is the "primary device". 
+- **token**: the UUID string identifying the client's session
+- **primary_beacon**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion). (This key won't be present if the client is the "primary device")
 
 **Transform Message**
 
@@ -51,8 +51,8 @@ When a secondary device receives the "immediate ping" from the primary device, i
   }
 }
 ```
-**beacon_uuid**: the UUID of *the beacon they just ranged with*.
-**transform**: the client's transform at the moment they received the immediate ping, aka **T<sub>L</sub>**.
+- **beacon_uuid**: the UUID of *the beacon they just ranged with*
+- **transform**: the client's transform at the moment they received the immediate ping, aka **T<sub>L</sub>**
 
 **Transform Request Message**
 
