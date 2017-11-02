@@ -76,7 +76,9 @@ Once a client is authenticated, all subsequent messages are required to be of th
 ```
 - **session_token**: the UUID string identifying the client's session
 - **endpoint**: the desired endpoint (the server uses this to direct messages to the proper controller)
-- **payload**: the message-specific information, where `offset` is an optional point in 3D space and `params` is a dictionary with whatever keys/values you see fit (see [`Message<T>`](https://github.com/carrot-ar/carrot-ios/blob/master/Carrot/Networking/Messages/Message.swift#L13) for details)
+- **payload**: the message-specific information
+  * **offset**: an optional point in 3D space
+  * **params**: a dictionary with whatever keys/values you see fit (see [`Message<T>`](https://github.com/carrot-ar/carrot-ios/blob/master/Carrot/Networking/Messages/Message.swift#L13) for details)
 
 **Transform Request Message**
 
@@ -112,4 +114,4 @@ The client will then respond with the following:
   }
 }
 ```
-In this case, `offset` is their current transform in physical space. More practically, this message will typically be received by primary device's when the server asks them to provide their current transform, so in that case `offset` is **T<sub>P</sub>**.
+In this case, `offset` is their current transform in physical space. This message will typically be received by primary devices when the server asks them to provide their current transform, in which case `offset` is **T<sub>P</sub>**.
