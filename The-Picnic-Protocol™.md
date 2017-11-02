@@ -51,7 +51,7 @@ When a secondary device receives the "immediate ping" from the primary device, i
   }
 }
 ```
-- **primary_device**: the UUID of *the beacon they just ranged with*
+- **primary_device**: the UUID of the beacon the client just received the immediate ping from
 - **transform**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
 
 **General Message Structure**
@@ -80,6 +80,36 @@ Once a client is authenticated, all subsequent messages are required to be of th
 
 **Transform Request Message**
 
-If the server would like to know any client's current transform, it can send the client a transform request message.
+If the server would like to know any client's current transform, it can send the client a transform request message. This message takes the form of a general message, but has an endpoint of `"carrot_transform_request"`. **This endpoint is reserved for use by Carrot**. The message will look like this:
 
-*more details on what this type of message looks like*.
+```
+{
+  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+  "endpoint": "carrot_transform_request",
+  "payload": {
+    "params": {
+      "value": "transform_request"
+    }
+  }
+}
+```
+
+The client will then respond with the following:
+
+```
+{
+  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+  "endpoint": "carrot_transform_request",
+  "payload": {
+    "offset": {
+      "x": 1,
+      "y": 5,
+      "z": 6
+    },
+    "params": {
+      "value": "transform_request"
+    }
+  }
+}
+```
+In this case, `offset` is their current transform in physical space. More practically, this message will typically be received by primary device's when the server asks them to provide their current transform, so in that case `offset` is **T<sub>P</sub>**.
