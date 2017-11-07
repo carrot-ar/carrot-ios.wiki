@@ -88,9 +88,9 @@ When a secondary device receives the "immediate ping" from the primary device, i
       "y": 1,
       "z": 4
     },
-    "params": {
-      "proximityUUID": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-    }
+    //"params": {
+    //  "foo": "bar"
+    //}
   }
 }
 ```
