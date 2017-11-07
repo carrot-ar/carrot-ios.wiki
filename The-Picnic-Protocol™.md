@@ -72,7 +72,9 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
   }
 }
 ```
-- **params**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion), where `proximityUUID` is the only required key. (Params will not be there if the client in question is the "primary device")
+- **params**:
+  * if the recipient is the primary device: this key is not in the JSON
+  * if the recipient is **not** the primary device: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion), where `proximityUUID` is the only required key. (Params will not be there if the client in question is the "primary device")
 
 **Transform Message**
 
