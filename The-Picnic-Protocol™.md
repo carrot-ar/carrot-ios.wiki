@@ -88,10 +88,11 @@ When a secondary device receives the "immediate ping" from the primary device, i
       "y": 1,
       "z": 4
     },
-    //"params": {
-    //  "foo": "bar"
-    //}
+    "params": {
+      "proximityUUID": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+    }
   }
 }
 ```
-- **params**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
+- **offset**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
+- **params**: `proximityUUID` is the UUID of the primary device that was just pinged with.
