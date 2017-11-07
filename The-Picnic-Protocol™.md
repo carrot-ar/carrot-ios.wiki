@@ -24,43 +24,9 @@ With this information, we're able to convert between any two coordinate spaces i
  
 ## Message Details
 
-**Initial Message**
-
-When a client opens a connection to the Carrot WebSocket, the first message it receives of the following form:
-
-```
-{
-  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "primary_device": {
-    "proximityUUID": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-    "major": "100",
-    "minor": "100"
-  }
-}
-```
-- **session_token**: the UUID string identifying the client's session
-- **primary_device**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion). (This key won't be present if the client in question is the "primary device")
-
-**Transform Message**
-
-When a secondary device receives the "immediate ping" from the primary device, it sends the following information to the server:
-
-```
-{
-  "primary_device": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "transform": {
-    "x": "0.5",
-    "y": "1",
-    "z": "2"
-  }
-}
-```
-- **primary_device**: the UUID of the beacon the client just received the immediate ping from
-- **transform**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
-
 **General Message Structure**
 
-Once a client is authenticated, all subsequent messages are required to be of the following structure:
+Every message is required to be of the following structure:
 
 ```
 {
@@ -82,40 +48,50 @@ Once a client is authenticated, all subsequent messages are required to be of th
 - **endpoint**: the desired endpoint (the server uses this to direct messages to the proper controller)
 - **payload**: the message-specific information
   * **offset**: an optional point in 3D space
-  * **params**: a dictionary with whatever keys/values you see fit (see [`Message<T>`](https://github.com/carrot-ar/carrot-ios/blob/master/Carrot/Networking/Messages/Message.swift#L13) for details)
+  * **params**: an optional dictionary with whatever keys/values you see fit (see [`Message<T>`](https://github.com/carrot-ar/carrot-ios/blob/master/Carrot/Networking/Messages/Message.swift#L13) for details)
 
-**Transform Request Message**
+**Initial Message**
 
-If the server would like to know any client's current transform, it can send the client a transform request message. This message takes the form of a general message, but has an endpoint of `"carrot_transform_request"`. **This endpoint is reserved for use by Carrot**. The message will look like this:
+When a client opens a connection to the Carrot WebSocket, the first message it receives is of the following form:
 
 ```
 {
   "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "endpoint": "carrot_transform_request",
+  "endpoint": "carrot.initial",
   "payload": {
+    //"offset": {
+    //  "x": 3,
+    //  "y": 1,
+    //  "z": 4
+    //},
     "params": {
-      "value": "foo"
+      "proximityUUID": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
+      "major": "100",
+      "minor": "100"
     }
   }
 }
 ```
+- **params**: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion), where `proximityUUID` is the only required key. (Params will not be there if the client in question is the "primary device")
 
-The client will then respond with the following:
+**Transform Message**
+
+When a secondary device receives the "immediate ping" from the primary device, it sends the following information to the server:
 
 ```
 {
   "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "endpoint": "carrot_transform_request",
+  "endpoint": "carrot.transform",
   "payload": {
     "offset": {
-      "x": 1,
-      "y": 5,
-      "z": 6
+      "x": 3,
+      "y": 1,
+      "z": 4
     },
-    "params": {
-      "value": "transform_request"
-    }
+    //"params": {
+    //  "foo": "bar"
+    //}
   }
 }
 ```
-In this case, `offset` is their current transform in physical space. This message will typically be received by primary devices when the server asks them to provide their current transform, in which case `offset` is **T<sub>P</sub>**.
+- **params**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
