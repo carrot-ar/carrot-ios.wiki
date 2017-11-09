@@ -30,18 +30,18 @@ Every message is required to be of the following structure:
 
 ```
 {
-  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "endpoint": "print_foo_param",
-  "payload": {
-    "offset": {
-      "x": 3,
-      "y": 1,
-      "z": 4
+  session_token: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
+  endpoint: "print_foo_param";
+  payload: {
+    offset: {
+      x: 3;
+      y: 1;
+      z: 4;
     },
-    "params": {
-      "foo": "bar"
-    }
-  }
+    params: {
+      foo: "bar"
+    };
+  };
 }
 ```
 - **session_token**: the UUID string identifying the client's session
@@ -56,23 +56,23 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
 
 ```
 {
-  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "endpoint": "carrot.initial",
-  "payload": {
-    //"offset": {
-    //  "x": 3,
-    //  "y": 1,
-    //  "z": 4
-    //},
-    "params": {
+  session_token: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
+  endpoint: "carrot.initial";
+  payload: {
+    //offset: {
+    //  x: 3;
+    //  y: 1;
+    //  z: 4;
+    //};
+    params: {
       identifier = "com.ParrotTests.Beacon";
       params = {
         major = 100;
         minor = 50;
       };
       uuid = "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
-    }
-  }
+    };
+  };
 }
 ```
 - **params**:
@@ -85,18 +85,18 @@ When a secondary device receives the "immediate ping" from the primary device, i
 
 ```
 {
-  "session_token": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-  "endpoint": "carrot.transform",
-  "payload": {
-    "offset": {
-      "x": 3,
-      "y": 1,
-      "z": 4
-    },
-    //"params": {
-    //  "foo": "bar"
-    //}
-  }
+  session_token: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
+  endpoint: "carrot.transform";
+  payload" {
+    offset: {
+      x: 3;
+      y: 1;
+      z: 4;
+    };
+    //params: {
+    //  foo: "bar";
+    //};
+  };
 }
 ```
 - **offset**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
