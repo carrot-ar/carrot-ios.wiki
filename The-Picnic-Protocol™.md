@@ -77,7 +77,7 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
 ```
 - **params**:
   * if the recipient is the primary device: this key is not in the JSON
-  * if the recipient is **not** the primary device: the encoded [`BeaconInfo`](https://github.com/carrot-ar/parrot/blob/master/Parrot/BeaconInfo.swift), where the nested `params` can be empty, contain just a "major" key, or contain both a "major" and "minor" key.
+  * if the recipient is **not** the primary device: the encoded [`BeaconInfo`](https://github.com/carrot-ar/parrot/blob/master/Parrot/BeaconInfo.swift), where the nested `params` can be empty aka `{}`, contain just a `"major"` key, or contain both a `"major"` and `"minor"` key.
 
 **Transform Message**
 
