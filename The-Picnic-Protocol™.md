@@ -65,16 +65,19 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
     //  "z": 4
     //},
     "params": {
-      "proximityUUID": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F",
-      "major": "100",
-      "minor": "100"
+      identifier = "com.ParrotTests.Beacon";
+      params = {
+        major = 100;
+        minor = 50;
+      };
+      uuid = "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
     }
   }
 }
 ```
 - **params**:
   * if the recipient is the primary device: this key is not in the JSON
-  * if the recipient is **not** the primary device: the encoded [`CLBeaconRegion`](https://developer.apple.com/documentation/corelocation/clbeaconregion), where `proximityUUID` is the only required key. (Params will not be there if the client in question is the "primary device")
+  * if the recipient is **not** the primary device: the encoded [`BeaconInfo`](https://github.com/carrot-ar/parrot/blob/master/Parrot/BeaconInfo.swift), where the nested `params` can be empty, contain just a "major" key, or contain both a "major" and "minor" key.
 
 **Transform Message**
 
