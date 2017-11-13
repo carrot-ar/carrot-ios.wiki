@@ -50,6 +50,8 @@ Every message is required to be of the following structure:
   * **offset**: an optional point in 3D space
   * **params**: an optional dictionary with whatever keys/values you see fit (see [`Message<T>`](https://github.com/carrot-ar/carrot-ios/blob/master/Carrot/Networking/Messages/Message.swift#L13) for details)
 
+The only difference between all messages passed is that some keys may or may not be present based on the type of message that's sent. Notice how the following messages are of the same general form but have some key missing.
+
 **Initial Message**
 
 When a client opens a connection to the Carrot WebSocket, the first message it receives is of the following form:
@@ -59,11 +61,6 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
   session_token: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
   endpoint: "carrot.initial";
   payload: {
-    //offset: {
-    //  x: 3;
-    //  y: 1;
-    //  z: 4;
-    //};
     params: {
       identifier = "com.ParrotTests.Beacon";
       params = {
@@ -93,9 +90,6 @@ When a secondary device receives the "immediate ping" from the primary device, i
       y: 1;
       z: 4;
     };
-    //params: {
-    //  foo: "bar";
-    //};
   };
 }
 ```
