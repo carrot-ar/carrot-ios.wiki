@@ -62,7 +62,7 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
   endpoint: "carrot_beacon";
   payload: {
     params: {
-      identifier = "com.ParrotTests.Beacon";
+      identifier = "com.Carrot.PrimaryBeacon";
       uuid = "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
     };
   };
