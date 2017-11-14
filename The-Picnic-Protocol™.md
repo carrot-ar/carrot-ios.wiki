@@ -59,22 +59,18 @@ When a client opens a connection to the Carrot WebSocket, the first message it r
 ```
 {
   session_token: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
-  endpoint: "carrot.initial";
+  endpoint: "carrot_beacon";
   payload: {
     params: {
       identifier = "com.ParrotTests.Beacon";
-      params = {
-        major = 100;
-        minor = 50;
-      };
       uuid = "E621E1F8-C36C-495A-93FC-0C247A3E6E5F";
     };
   };
 }
 ```
 - **params**:
-  * if the recipient is the primary device: this key is not in the JSON
-  * if the recipient is **not** the primary device: the encoded [`BeaconInfo`](https://github.com/carrot-ar/parrot/blob/master/Parrot/BeaconInfo.swift), where the nested `params` can be empty aka `{}`, contain just a `"major"` key, or contain both a `"major"` and `"minor"` key.
+  * if the recipient is the primary device, the `uuid` is same as `session_token` and the client should broadcast iBeacon signals
+  * if the recipient is **not** the primary device: the `uuid` is another that of the primary device, and the client should monitor for iBeacon signals from this device
 
 **Transform Message**
 
