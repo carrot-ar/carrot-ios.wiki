@@ -94,4 +94,3 @@ When a secondary device receives the "immediate ping" from the primary device, i
 }
 ```
 - **offset**: the client's transform at the moment they received the immediate ping, **T<sub>L</sub>**
-- **params**: `proximityUUID` is the UUID of the primary device that was just pinged with.
