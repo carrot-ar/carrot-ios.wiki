@@ -18,7 +18,11 @@ It's important to note that both **T<sub>P</sub>** and **T<sub>L</sub>** are the
 
 We now have a way to convert from a point in a secondary device's origin to a point in the primary device's origin:
 
-**O<sub>P</sub>** = **O<sub>L</sub>** + **T<sub>L</sub>** + **T<sub>P</sub>**
+**O<sub>P</sub>** = **O<sub>L</sub>** + **T<sub>L</sub>** - **T<sub>P</sub>**
+
+**O<sub>P</sub>** is the primary device's origin _in the secondary device's coordinate space_. Now, let's say that the event happened at some point **E<sub>L</sub>**. For the primary device to render the same event, it needs **E<sub>L</sub>** in it's own coordinate space, which we'll call **E<sub>P</sub>**. The math follows that:
+
+**E<sub>P</sub>** = **E<sub>L</sub>** - **O<sub>P</sub>**
 
 With this information, we're able to convert between any two coordinate spaces in the network. The primary device acts as a bridge between the coordinate spaces of every device in the network. **All of this math happens server-side, so clients only need to send locations in their own local coordinate spaces.** All coordinates that they receive will also already be translated to their own local coordinate space.
  
