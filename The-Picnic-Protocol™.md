@@ -1,3 +1,5 @@
+PATENT PENDING.
+
 ## Introduction
 
 The Picnic Protocol™ (patent pending) describes a set of rules that enable multi-device AR experiences – it's the backbone of the Carrot framework. Essentially, it provides a way for devices to understand events that happen in foreign coordinate spaces. If a device understands events that happen in foreign coordinate spaces, it's able to re-render them locally in their own coordinate space and give users the illusion that they are interacting with the same physical objects.
